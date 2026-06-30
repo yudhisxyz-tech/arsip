@@ -1,14 +1,14 @@
 </div>
-<!-- akhir container-->
+<!-- akhir container -->
 
-<footer class="bg-primary text-center text-white pt-3 pb-3 mt-3"> &copy; 2026 -  <?= date('Y') ?> Yudhistira<footer>
-        <!-- Optional JavaScript; choose one of the two! -->
+<footer class="bg-primary text-center text-white pt-3 pb-3 mt-3">
+    &copy; 2026 - <?= date('Y') ?> Yudhistira
+</footer>
 
-        <!-- Option 1: jQuery and Bootstrap Bundle (includes Popper) -->
-        <script src="assets/js/jquery-3.5.1.slim.min"></script>
-        <script src="assets/js/bootstrap.min.js"></script>
-        </div>
-        </div>
-        </body>
+<!-- jQuery + Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
 
-        </html>
+</body>
+
+</html>

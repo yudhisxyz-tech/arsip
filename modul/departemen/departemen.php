@@ -75,46 +75,48 @@ if (isset($_GET['hal'])) {
     </div>
 
     <div class="card-body">
-      <table class="table table-bordered table-hover table-striped">
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped">
 
-        <tr>
-          <th>No</th>
-          <th>Nama Departemen</th>
-          <th>Kelola</th>
-        </tr>
+          <tr>
+            <th>No</th>
+            <th>Nama Departemen</th>
+            <th>Kelola</th>
+          </tr>
 
-        <?php
-        $tampil = mysqli_query($koneksi, "SELECT * FROM tbl_departemen 
+          <?php
+          $tampil = mysqli_query($koneksi, "SELECT * FROM tbl_departemen 
           WHERE id_user='$id_user' 
           ORDER BY id_departemen DESC");
 
-        $jumlah = mysqli_num_rows($tampil);
+          $jumlah = mysqli_num_rows($tampil);
 
-        $no = 1;
-        while ($data = mysqli_fetch_array($tampil)):
-          ?>
+          $no = 1;
+          while ($data = mysqli_fetch_array($tampil)):
+            ?>
 
-          <tr>
-            <td><?= $no++ ?></td>
-            <td><?= $data['nama_departemen'] ?></td>
-            <td>
-              <a href="?halaman=departemen&hal=edit&id=<?= $data['id_departemen'] ?>" class="btn btn-success">Edit</a>
-              <a href="?halaman=departemen&hal=hapus&id=<?= $data['id_departemen'] ?>" class="btn btn-danger"
-                onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
-            </td>
-          </tr>
+            <tr>
+              <td><?= $no++ ?></td>
+              <td><?= $data['nama_departemen'] ?></td>
+              <td>
+                <a href="?halaman=departemen&hal=edit&id=<?= $data['id_departemen'] ?>" class="btn btn-success">Edit</a>
+                <a href="?halaman=departemen&hal=hapus&id=<?= $data['id_departemen'] ?>" class="btn btn-danger"
+                  onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+              </td>
+            </tr>
 
-        <?php endwhile; ?>
+          <?php endwhile; ?>
 
-        <?php if ($jumlah == 0): ?>
-          <tr>
-            <td colspan="3" class="text-center">
-              Belum ada data!
-            </td>
-          </tr>
-        <?php endif; ?>
+          <?php if ($jumlah == 0): ?>
+            <tr>
+              <td colspan="3" class="text-center">
+                Belum ada data!
+              </td>
+            </tr>
+          <?php endif; ?>
 
-      </table>
+        </table>
+      </div>
     </div>
   </div>
 </div>

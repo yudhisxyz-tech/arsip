@@ -66,57 +66,59 @@
         </small>
       <?php endif; ?>
 
-      <table class="table table-bordered table-hover table-striped">
-        <tr>
-          <th>No</th>
-          <th>No Surat</th>
-          <th>Tanggal Surat</th>
-          <th>Tanggal Diterima</th>
-          <th>Perihal</th>
-          <th>Departemen tujuan</th>
-          <th>Pengirim</th>
-          <th>File</th>
-          <th>Kelola</th>
-        </tr>
-
-        <?php
-        $no = 1;
-        while ($data = mysqli_fetch_array($tampil)):
-          ?>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped">
           <tr>
-            <td><?= $no++ ?></td>
-            <td><?= $data['no_surat'] ?></td>
-            <td><?= $data['tanggal_surat'] ?></td>
-            <td><?= $data['tanggal_diterima'] ?></td>
-            <td><?= $data['perihal'] ?></td>
-            <td><?= $data['nama_departemen'] ?></td>
-            <td><?= $data['nama_pengirim'] ?> / <?= $data['no_hp'] ?></td>
-            <td>
-              <?php if (empty($data['file'])): ?>
-                -
-              <?php else: ?>
-                <a href="file/<?= $data['file'] ?>" target="_blank" class="btn btn-sm"
-                  style="background-color: #0F134C; color: #EDEDF2;">Lihat File</a>
-              <?php endif; ?>
-            </td>
-            <td>
-              <a href="?halaman=arsip_surat&hal=edit&id=<?= $data['id_arsip'] ?>" class="btn btn-success">Edit</a>
-              <a href="?halaman=arsip_surat&hal=hapus&id=<?= $data['id_arsip'] ?>" class="btn btn-danger"
-                onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
-            </td>
+            <th>No</th>
+            <th>No Surat</th>
+            <th>Tanggal Surat</th>
+            <th>Tanggal Diterima</th>
+            <th>Perihal</th>
+            <th>Departemen tujuan</th>
+            <th>Pengirim</th>
+            <th>File</th>
+            <th>Kelola</th>
           </tr>
-        <?php endwhile; ?>
 
-        <!-- Jika data tidak ditemukan -->
-        <?php if ($jumlah == 0): ?>
-          <tr>
-            <td colspan="9" class="text-center">
-              <?= $cari != '' ? "Data '<b>$cari</b>' tidak ditemukan!" : "Belum ada data!" ?>
-            </td>
-          </tr>
-        <?php endif; ?>
+          <?php
+          $no = 1;
+          while ($data = mysqli_fetch_array($tampil)):
+            ?>
+            <tr>
+              <td><?= $no++ ?></td>
+              <td><?= $data['no_surat'] ?></td>
+              <td><?= $data['tanggal_surat'] ?></td>
+              <td><?= $data['tanggal_diterima'] ?></td>
+              <td><?= $data['perihal'] ?></td>
+              <td><?= $data['nama_departemen'] ?></td>
+              <td><?= $data['nama_pengirim'] ?> / <?= $data['no_hp'] ?></td>
+              <td>
+                <?php if (empty($data['file'])): ?>
+                  -
+                <?php else: ?>
+                  <a href="file/<?= $data['file'] ?>" target="_blank" class="btn btn-sm"
+                    style="background-color: #0F134C; color: #EDEDF2;">Lihat File</a>
+                <?php endif; ?>
+              </td>
+              <td>
+                <a href="?halaman=arsip_surat&hal=edit&id=<?= $data['id_arsip'] ?>" class="btn btn-success">Edit</a>
+                <a href="?halaman=arsip_surat&hal=hapus&id=<?= $data['id_arsip'] ?>" class="btn btn-danger"
+                  onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+              </td>
+            </tr>
+          <?php endwhile; ?>
 
-      </table>
+          <!-- Jika data tidak ditemukan -->
+          <?php if ($jumlah == 0): ?>
+            <tr>
+              <td colspan="9" class="text-center">
+                <?= $cari != '' ? "Data '<b>$cari</b>' tidak ditemukan!" : "Belum ada data!" ?>
+              </td>
+            </tr>
+          <?php endif; ?>
+
+        </table>
+      </div>
     </div>
   </div>
 </div>

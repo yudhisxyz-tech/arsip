@@ -106,49 +106,52 @@ if (isset($_GET['hal'])) {
         </div>
 
         <div class="card-body">
-            <table class="table table-bordered table-hover table-striped">
-                <tr>
-                    <th>No</th>
-                    <th>Nama Pengirim Surat</th>
-                    <th>Alamat</th>
-                    <th>No. HP</th>
-                    <th>Email</th>
-                    <th>Kelola</th>
-                </tr>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-striped">
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Pengirim Surat</th>
+                        <th>Alamat</th>
+                        <th>No. HP</th>
+                        <th>Email</th>
+                        <th>Kelola</th>
+                    </tr>
 
-                <?php
-                $tampil = mysqli_query($koneksi, "SELECT * FROM tbl_pengirim_surat 
+                    <?php
+                    $tampil = mysqli_query($koneksi, "SELECT * FROM tbl_pengirim_surat 
                                                   WHERE id_user='$id_user'
                                                   ORDER BY id_pengirim_surat DESC");
-                $jumlah = mysqli_num_rows($tampil); // ← tambahan
-                
-                $no = 1;
-                while ($data = mysqli_fetch_array($tampil)):
-                    ?>
-                    <tr>
-                        <td><?= $no++ ?></td>
-                        <td><?= $data['nama_pengirim'] ?></td>
-                        <td><?= $data['alamat'] ?></td>
-                        <td><?= $data['no_hp'] ?></td>
-                        <td><?= $data['email'] ?></td>
-                        <td>
-                            <a href="?halaman=pengirim_surat&hal=edit&id=<?= $data['id_pengirim_surat'] ?>"
-                                class="btn btn-success">Edit</a>
-                            <a href="?halaman=pengirim_surat&hal=hapus&id=<?= $data['id_pengirim_surat'] ?>"
-                                class="btn btn-danger" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
-                        </td>
-                    </tr>
-                <?php endwhile; ?>
+                    $jumlah = mysqli_num_rows($tampil); // ← tambahan
+                    
+                    $no = 1;
+                    while ($data = mysqli_fetch_array($tampil)):
+                        ?>
+                        <tr>
+                            <td><?= $no++ ?></td>
+                            <td><?= $data['nama_pengirim'] ?></td>
+                            <td><?= $data['alamat'] ?></td>
+                            <td><?= $data['no_hp'] ?></td>
+                            <td><?= $data['email'] ?></td>
+                            <td>
+                                <a href="?halaman=pengirim_surat&hal=edit&id=<?= $data['id_pengirim_surat'] ?>"
+                                    class="btn btn-success">Edit</a>
+                                <a href="?halaman=pengirim_surat&hal=hapus&id=<?= $data['id_pengirim_surat'] ?>"
+                                    class="btn btn-danger"
+                                    onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+                            </td>
+                        </tr>
+                    <?php endwhile; ?>
 
-                <?php if ($jumlah == 0): ?>
-                    <tr>
-                        <td colspan="6" class="text-center">
-                            Belum ada data!
-                        </td>
-                    </tr>
-                <?php endif; ?>
+                    <?php if ($jumlah == 0): ?>
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                Belum ada data!
+                            </td>
+                        </tr>
+                    <?php endif; ?>
 
-            </table>
+                </table>
+            </div>
         </div>
     </div>
 </div>

@@ -14,13 +14,17 @@ if (isset($_SESSION['username'])) {
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Savedoc - Login</title>
 
-  <!-- Bootstrap CSS -->
+  <!-- Bootstrap CSS dulu -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Custom CSS -->
+  <!-- Custom CSS setelah Bootstrap biar tidak di-override -->
   <link href="assets/css/label.css" rel="stylesheet">
 
   <style>
+    body {
+      background-color: #1F1D1D !important;
+    }
+
     .bd-placeholder-img {
       font-size: 1.125rem;
       text-anchor: middle;
@@ -38,7 +42,7 @@ if (isset($_SESSION['username'])) {
   </style>
 </head>
 
-<body>
+<body style="background-color: #f5f5f5 !important;">
   <form class="form-signin" method="post" action="cek_login.php">
     <div class="text-center mb-4">
       <img class="mb-4" src="assets/logo.png" alt="" width="150" height="150">
@@ -81,11 +85,20 @@ if (isset($_SESSION['username'])) {
       }
     </script>
 
-        <center><p>Haraf isi username dan password dengan benar.</p></center>
+    <center>
+      <p>Haraf isi username dan password dengan benar.</p>
+    </center>
 
     <button class="btn btn-lg btn-primary btn-block" type="submit">Sign in</button>
 
     <a href="register.php" class="btn btn-lg btn-outline-secondary btn-block">Belum punya akun? Daftar</a>
+
+    <center>
+      <p class="text-muted" style="font-size: 15px;">
+        ⚠️ Gunakan kombinasi huruf besar, huruf kecil, angka, dan simbol agar akun Anda lebih aman dari ancaman
+        peretasan. Minimal 8 karakter. Jangan gunakan kata sandi yang sama dengan akun lain.
+      </p>
+    </center>
 
     <p class="mt-5 mb-3 text-muted text-center">&copy; 2026 - <?= date('Y') ?> Yudhistira</p>
   </form>

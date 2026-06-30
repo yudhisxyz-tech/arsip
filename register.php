@@ -42,7 +42,7 @@ if (isset($_SESSION['username'])) {
 
         <div class="form-label-group" style="position: relative;">
             <input type="password" id="konfirmasi" name="konfirmasi" class="form-control"
-                placeholder="Konfirmasi Password" required style="padding-right: 40px;">
+                placeholder="Konfirmasi Password" required minlength="8" style="padding-right: 40px;">
             <label for="konfirmasi">Konfirmasi Password</label>
             <span id="iconMata2" onclick="togglePassword2()" style="position: absolute; 
                  right: 10px; top: 35%; cursor: pointer; 
